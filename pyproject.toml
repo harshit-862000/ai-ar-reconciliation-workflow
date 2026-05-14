@@ -1,0 +1,25 @@
+[project]
+name = "ai-ar-reconciliation-workflow"
+version = "0.1.0"
+description = "Asynchronous AR reconciliation workflow engine with retries, resumability, persistence, and idempotency."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "sqlalchemy>=2.0.0",
+    "pydantic>=2.0.0",
+    "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+ar-reconcile = "ar_reconciliation.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
